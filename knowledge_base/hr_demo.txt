@@ -1,0 +1,8 @@
+DEMO / SAMPLE DOCUMENT — NOT AN OFFICIAL GOVERNMENT DOCUMENT
+
+HR Procedure Guide — DEMO
+Department: HR
+Section: 2.4
+
+For a leave request in this prototype, select leave type, enter dates, add a reason,
+and review the request before sending it to the designated officer.
