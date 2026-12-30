@@ -1,0 +1,8 @@
+DEMO / SAMPLE DOCUMENT — NOT AN OFFICIAL GOVERNMENT DOCUMENT
+
+Procurement SOP — DEMO
+Department: Procurement
+Section: 4.2
+
+For a procurement request in this prototype, select the procurement type, enter the estimated value,
+and review the required supporting document before proceeding.
