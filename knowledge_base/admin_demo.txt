@@ -1,0 +1,8 @@
+DEMO / SAMPLE DOCUMENT — NOT AN OFFICIAL GOVERNMENT DOCUMENT
+
+Administrative Process Guide — DEMO
+Department: Administration
+Section: 1.3
+
+Administrative requests in this prototype begin by selecting a request category,
+providing required details, and reviewing the request before escalation.
