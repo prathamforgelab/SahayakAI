@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import "./styles.css";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
 const departments = ["Procurement", "Finance", "HR", "Administration", "IT"];
 
@@ -94,6 +94,7 @@ function App() {
   const [ticket, setTicket] = useState(null);
   const [showTicket, setShowTicket] = useState(false);
   const [analytics, setAnalytics] = useState(null);
+  const [ticketError, setTicketError] = useState("");
   const recognitionRef = useRef(null);
   const streamRef = useRef(null);
 
@@ -125,13 +126,16 @@ function App() {
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({ message: clean, department })
       });
+      if (!res.ok) throw new Error("The assistant request could not be completed.");
       const data = await res.json();
+      const count = Number(localStorage.getItem("sahayakai-query-count") || 0) + 1;
+      localStorage.setItem("sahayakai-query-count", String(count));
       setMessages(m => [...m, data]);
       speak(data.content);
     } catch {
       const fallback = {
         role: "assistant",
-        content: "The backend is unavailable. Start the FastAPI server on port 8000 and try again.",
+        content: "The helpdesk service is unavailable right now. Please try again in a moment.",
         sources: []
       };
       setMessages(m => [...m, fallback]);
@@ -201,23 +205,47 @@ function App() {
   const createTicket = async (e) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const res = await fetch(`${API}/api/tickets`, {
-      method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({
-        department,
-        question: fd.get("question"),
-        priority: fd.get("priority"),
-        details: fd.get("details")
-      })
-    });
-    const data = await res.json();
-    setTicket(data);
-    setShowTicket(false);
+    setTicketError("");
+    try {
+      const res = await fetch(`${API}/api/tickets`, {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+          department,
+          question: fd.get("question"),
+          priority: fd.get("priority"),
+          details: fd.get("details")
+        })
+      });
+      if (!res.ok) throw new Error("Request could not be created.");
+      const data = await res.json();
+      const count = Number(localStorage.getItem("sahayakai-ticket-count") || 0) + 1;
+      localStorage.setItem("sahayakai-ticket-count", String(count));
+      setTicket(data);
+      setShowTicket(false);
+    } catch {
+      setTicketError("The helpdesk service is unavailable. Please try again.");
+    }
   };
 
   const loadAnalytics = async () => {
-    const res = await fetch(`${API}/api/analytics`);
-    setAnalytics(await res.json());
+    try {
+      const res = await fetch(`${API}/api/analytics`);
+      if (!res.ok) throw new Error("Analytics are unavailable.");
+      const data = await res.json();
+      setAnalytics({
+        ...data,
+        total_queries: Number(localStorage.getItem("sahayakai-query-count") || 0),
+        open_tickets: Number(localStorage.getItem("sahayakai-ticket-count") || 0),
+        resolved_queries: Math.max(0, Number(localStorage.getItem("sahayakai-query-count") || 0) - Number(localStorage.getItem("sahayakai-ticket-count") || 0))
+      });
+    } catch {
+      setAnalytics({
+        total_documents: 4,
+        total_queries: Number(localStorage.getItem("sahayakai-query-count") || 0),
+        open_tickets: Number(localStorage.getItem("sahayakai-ticket-count") || 0),
+        resolved_queries: 0
+      });
+    }
     setPage("admin");
   };
 
@@ -227,7 +255,7 @@ function App() {
         <div className="brand"><div className="brand-mark"><Bot size={25}/></div><div><b>SahayakAI</b><span>Government Employee Helpdesk</span></div></div>
         <div className="top-actions">
           <div className="department"><span>Department</span><select value={department} onChange={e=>setDepartment(e.target.value)}>{departments.map(d=><option key={d}>{d}</option>)}</select><ChevronDown size={15}/></div>
-          <button className="icon-button" onClick={()=>setPage("admin")} title="Admin"><BarChart3 size={18}/></button>
+          <button className="icon-button" onClick={loadAnalytics} title="Admin"><BarChart3 size={18}/></button>
           <button className="profile">PG</button>
         </div>
       </header>
@@ -289,8 +317,8 @@ function App() {
           )}
 
           {page==="tickets" && (
-            <div className="page-heading"><div><div className="eyebrow">HUMAN-IN-THE-LOOP</div><h2>Helpdesk Escalation</h2><p>When verified information is insufficient, the employee can escalate to an authorized officer.</p></div><button className="primary" onClick={()=>setShowTicket(true)}><Ticket/> Raise Request</button>
-              {ticket && <div className="success-card"><ShieldCheck/><div><b>Request created: {ticket.id}</b><span>Status: {ticket.status} · Department: {ticket.department}</span></div></div>}
+            <div className="page-heading"><div><div className="eyebrow">HUMAN-IN-THE-LOOP</div><h2>Helpdesk Escalation</h2><p>Create a demo request when the sample knowledge base cannot help. Requests are not sent to a real department.</p></div><button className="primary" onClick={()=>setShowTicket(true)}><Ticket/> Raise Request</button>
+              {ticket && <div className="success-card"><ShieldCheck/><div><b>Demo request created: {ticket.id}</b><span>Not sent to a real helpdesk · Department: {ticket.department}</span></div></div>}
             </div>
           )}
 
@@ -315,6 +343,7 @@ function App() {
           <label>Question<textarea name="question" required defaultValue={input || "I need further assistance with this government procedure."}/></label>
           <label>Priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
           <label>Additional details<textarea name="details" placeholder="Optional context…"/></label>
+          {ticketError && <p className="form-error" role="alert">{ticketError}</p>}
           <button className="primary full" type="submit"><Send size={17}/> Create Request</button>
         </form>
       </div></div>}
@@ -323,3 +352,4 @@ function App() {
 }
 
 createRoot(document.getElementById("root")).render(<App />);
+

@@ -1,4 +1,4 @@
-# SahayakAI — Basic SIH1407 Prototype
+# SahayakAI — SIH1407 Helpdesk Prototype
 
 **Problem Statement:** SIH1407 — Chatbot based helpdesk for govt employees and departments
 
@@ -21,6 +21,10 @@ SahayakAI is a demo multimodal government employee helpdesk featuring:
 - Node.js 18+
 - Python 3.10+
 - Optional: an OpenAI-compatible API key for real LLM answers
+
+## Deploy on Vercel
+
+The root `vercel.json` builds the Vite frontend from `frontend/` and deploys the `api/*.js` Node functions. Import the repository into Vercel with the repository root as the project root. No environment variables are needed for the demo API. If you host the FastAPI backend separately, set `VITE_API_URL` to its HTTPS origin and configure its `FRONTEND_ORIGIN` value.
 
 ## Run Backend
 
@@ -70,3 +74,7 @@ If `OPENAI_API_KEY` is not configured, the prototype uses a deterministic ground
 - Screen sharing uses `navigator.mediaDevices.getDisplayMedia()` and requires browser permission.
 - Voice uses the browser's Web Speech API where supported.
 - The included RAG is intentionally lightweight for an SIH prototype. The retrieval layer is isolated so ChromaDB/vector embeddings can be added later without redesigning the UI.
+- The Vercel API uses lightweight keyword retrieval so it can run without the Python/scikit-learn stack. The FastAPI service remains available for local development.
+- Helpdesk requests are demonstration responses and are not sent to an actual department. Browser query and ticket counts stay in that browser; no database or authentication is configured.
+- Do not enter real employee records, confidential information, or official government procedures into this demo.
+

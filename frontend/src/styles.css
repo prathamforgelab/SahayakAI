@@ -16,3 +16,30 @@ button{cursor:pointer}.app{min-height:100vh}.topbar{height:76px;background:#fff;
 .empty-state{background:white;border:1px dashed #bfd0df;border-radius:16px;padding:70px;text-align:center;color:#7b8999}.empty-state svg{color:#3977a9}.empty-state h3{color:#23364a;margin:12px}.success-card{margin-top:22px;background:#edf7f0;border:1px solid #b9ddc2;padding:15px;border-radius:12px;display:flex;gap:10px;color:#3f7950}.success-card span{display:block;font-size:11px;color:#6e8274;margin-top:3px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat{background:white;border:1px solid #dfe6ee;border-radius:14px;padding:17px}.stat svg{color:#3977a9}.stat span{display:block;font-size:10px;color:#8996a6;margin-top:10px}.stat b{font-size:25px;color:#1d3043}.admin-card{padding:18px}.admin-card h3{margin-top:0}.doc-row{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid #edf1f5}.doc-row span{flex:1;font-size:12px}.doc-row em{font-style:normal;font-size:9px;color:#5f8b68;background:#edf7f0;padding:5px 7px;border-radius:6px}
 .modal-backdrop{position:fixed;inset:0;background:#10233680;display:grid;place-items:center;z-index:20}.modal{background:white;width:470px;border-radius:16px;padding:20px;box-shadow:0 20px 70px #10233640}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0}.modal-head button{border:0;background:#f2f5f8;border-radius:8px;width:32px;height:32px}.modal form{display:grid;gap:13px;margin-top:18px}.modal label{font-size:10px;color:#6f7d8d;font-weight:700}.modal input,.modal select,.modal textarea{display:block;width:100%;margin-top:5px;border:1px solid #dce4ed;border-radius:9px;padding:10px;outline:0}.modal textarea{min-height:80px;resize:vertical}
 @media(max-width:1150px){body{min-width:0}.layout{grid-template-columns:180px 1fr}.assistant-grid{grid-template-columns:1fr}.assistant-panel{display:none}.portal main{padding-right:320px}}
+.form-error{margin:0;color:#b54545;font-size:11px;line-height:1.4}
+@media(max-width:760px){
+  .topbar{height:auto;min-height:64px;padding:10px 12px;gap:8px;flex-wrap:wrap}
+  .brand{gap:8px}.brand-mark{width:34px;height:34px}.brand b{font-size:16px}.brand span{font-size:9px}
+  .top-actions{gap:6px}.department{height:36px;padding:0 7px}.department span{display:none}.department select{max-width:110px;font-size:11px}
+  .icon-button,.profile{width:34px;height:34px}
+  .layout{display:flex;flex-direction:column;min-height:calc(100vh - 64px)}
+  .sidebar{display:flex;flex-direction:row;align-items:center;gap:4px;padding:7px 10px;border-right:0;border-bottom:1px solid #dfe6ee}
+  .side{padding:9px 10px;font-size:11px;white-space:nowrap}.side-spacer,.security{display:none}
+  .content{padding:20px 13px}
+  .hero{align-items:flex-start;gap:10px}.hero h1{font-size:23px}.hero p,.page-heading p{font-size:11px;line-height:1.45}.avatar{font-size:8px}.avatar-core{width:52px;height:52px}.avatar-core svg{width:25px}
+  .quick-actions{grid-template-columns:1fr;gap:8px}.action{padding:11px;border-radius:11px}.action b{font-size:12px}
+  .assistant-grid{grid-template-columns:1fr}.assistant-panel{display:none}.messages{height:min(48vh,405px);min-height:260px;padding:13px}.message{max-width:90%;font-size:12px}
+  .page-heading{gap:12px}.page-heading h2{font-size:22px}.page-heading .primary{padding:9px 11px;font-size:11px;white-space:nowrap}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px}.stat b{font-size:21px}
+  .portal-body{grid-template-columns:1fr;min-height:0}.portal aside{display:none}.portal main{padding:20px 16px 24px}.portal-title{font-size:18px}.screen-ai{position:relative;top:auto;right:auto;width:auto;margin:0 12px 12px}
+  .empty-state{padding:40px 16px}.modal{width:calc(100vw - 28px);padding:16px}.success-card{margin-top:14px}
+}
+@media(max-width:460px){
+  .topbar{align-items:center}.brand span{display:none}.department select{max-width:95px}.department{gap:3px}
+  .sidebar{overflow-x:auto;justify-content:flex-start}.side{flex:0 0 auto}
+  .hero h1{font-size:20px}.hero .avatar{display:none}.content{padding-right:10px;padding-left:10px}
+  .page-heading{flex-direction:column}.page-heading .primary{align-self:flex-start}
+  .browser-bar{padding:0 9px}.url{overflow:hidden;margin-left:5px;padding:7px 8px;text-overflow:ellipsis;white-space:nowrap}
+  .portal main{padding:17px 11px}.doc-row{gap:6px}.doc-row span{font-size:10px}.doc-row em{font-size:8px}
+}
+
