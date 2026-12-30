@@ -1,48 +1,30 @@
-# SahayakAI — SIH1407 Helpdesk Prototype
+# SahayakAI
 
-**Problem Statement:** SIH1407 — Chatbot based helpdesk for govt employees and departments
+SahayakAI is a deployed, account-based search assistant for central Indian government procedure sources. It searches a small curated index, shows the authority and update date, and links to the official source document.
 
-SahayakAI is a demo multimodal government employee helpdesk featuring:
-- Text chat
-- Department-aware demo knowledge base
-- Basic RAG-style retrieval with TF-IDF
-- Source citations
-- Browser voice input/output
-- Browser screen sharing
-- Screen-aware demo guidance
-- AI assistant/avatar states
-- Helpdesk escalation
-- Basic admin dashboard
+## Live app
 
-> **Important:** All included government documents are fictional DEMO/SAMPLE documents. They are not official government regulations.
+https://sahayakai-xi.vercel.app
 
-## Requirements
+## Current features
 
-- Node.js 18+
-- Python 3.10+
-- Optional: an OpenAI-compatible API key for real LLM answers
+- Email and password accounts through Supabase Auth.
+- Official source index for central finance, procurement, HR, administration, and CERT-In topics.
+- Search results show a plain-language index summary, source authority, update date, and official link.
+- Helpdesk requests are persisted in Supabase and protected by row-level security so each account sees its own requests.
+- Browser speech input/output where supported.
 
-## Deploy on Vercel
+## Boundaries
 
-The root `vercel.json` builds the Vite frontend from `frontend/` and deploys the `api/*.js` Node functions. Import the repository into Vercel with the repository root as the project root. No environment variables are needed for the demo API. If you host the FastAPI backend separately, set `VITE_API_URL` to its HTTPS origin and configure its `FRONTEND_ORIGIN` value.
+- This release uses source search and curated summaries. It does not call a generative AI model, and it should not be described as an LLM-powered chatbot.
+- The index is a selected set of central-government documents and circulars, reviewed on 30 December 2026. It is not a complete rules corpus and is not automatically refreshed. Check the linked source for later amendments and confirm applicability with the competent authority.
+- Helpdesk requests are saved privately in the app. They are not delivered to a real government department.
+- The screen-sharing page is an illustrative sample. SahayakAI does not inspect or interpret screenshots from a real portal.
+- Do not submit confidential or sensitive employee information.
 
-## Run Backend
+## Local setup
 
-```bash
-cd backend
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-
-Backend: http://localhost:8000
-
-## Run Frontend
+Requires Node.js 18 or later.
 
 ```bash
 cd frontend
@@ -50,31 +32,23 @@ npm install
 npm run dev
 ```
 
-Frontend: http://localhost:5173
+Create `frontend/.env.local` with:
 
-## Optional LLM
+```env
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```
 
-Copy `.env.example` to `.env` inside `backend`.
+Use the project's publishable key only. Never put a service-role key in frontend code.
 
-If `OPENAI_API_KEY` is not configured, the prototype uses a deterministic grounded response generator based on retrieved sample documents. This keeps the demo runnable without an API key.
+## Supabase and Vercel
 
-## Demo Flow
+The production Supabase project is separate from the catalogue app. The database tables have row-level security enabled. `sahayak_documents` is publicly readable; `sahayak_tickets` is restricted to the signed-in owner.
 
-1. Select Procurement.
-2. Ask: `I need help submitting a procurement request.`
-3. Inspect the source card.
-4. Click **Talk to SahayakAI** and speak.
-5. Click **Share Screen**.
-6. Click **What should I do here?**
-7. SahayakAI shows contextual portal guidance.
-8. Try a question that is not in the demo knowledge base and click **Raise Helpdesk Request**.
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for Production, Preview, and Development in Vercel, then redeploy. In Supabase Auth URL Configuration, set the Site URL to `https://sahayakai-xi.vercel.app` and allow that origin plus the Vercel preview origin pattern used by this project.
 
-## Notes
+Vercel is currently deployed through uploaded source bundles rather than a GitHub integration, so GitHub pushes do not automatically deploy. Deploy the Vercel project again after code changes.
 
-- Screen sharing uses `navigator.mediaDevices.getDisplayMedia()` and requires browser permission.
-- Voice uses the browser's Web Speech API where supported.
-- The included RAG is intentionally lightweight for an SIH prototype. The retrieval layer is isolated so ChromaDB/vector embeddings can be added later without redesigning the UI.
-- The Vercel API uses lightweight keyword retrieval so it can run without the Python/scikit-learn stack. The FastAPI service remains available for local development.
-- Helpdesk requests are demonstration responses and are not sent to an actual department. Browser query and ticket counts stay in that browser; no database or authentication is configured.
-- Do not enter real employee records, confidential information, or official government procedures into this demo.
+## Official source index
 
+The index includes Department of Expenditure GFR and procurement manuals/circulars, DoPT CCS leave and conduct rules, DARPG CSMOP, and CERT-In directions. Each result links directly to the relevant government source or official source catalogue.
