@@ -45,7 +45,7 @@ Use the project's publishable key only. Never put a service-role key in frontend
 
 The production Supabase project is separate from the catalogue app. The database tables have row-level security enabled. `sahayak_documents` is publicly readable; `sahayak_tickets` is restricted to the signed-in owner.
 
-Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for Production, Preview, and Development in Vercel, then redeploy. In Supabase Auth URL Configuration, set the Site URL to `https://sahayakai-xi.vercel.app` and allow that origin plus the Vercel preview origin pattern used by this project.
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for Production, Preview, and Development in Vercel, then redeploy. Supabase Auth uses `https://sahayakai-xi.vercel.app` as its Site URL and allows exactly the two production app origins. Add a local origin explicitly if you need email-confirmation redirects during local development.
 
 Vercel is currently deployed through uploaded source bundles rather than a GitHub integration, so GitHub pushes do not automatically deploy. Deploy the Vercel project again after code changes.
 
